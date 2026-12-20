@@ -171,7 +171,7 @@ function buildResultHtml(r) {
   const fpsNote = (!r.isPhoto && r.fps) ? 'from file' : '';
   const profileUrl = r.handle ? 'https://www.tiktok.com/@' + encodeURIComponent(r.handle) : r.pageUrl;
   const coverImg = r.cover
-    ? `<img src="${esc(r.cover)}" alt="Video cover" referrerpolicy="no-referrer">`
+    ? `<img src="${esc(r.cover)}" alt="Video cover" referrerpolicy="no-referrer" decoding="async">`
     : '';
   const playBtn = (!r.isPhoto && r.videoUrl)
     ? `<button class="play-btn" type="button" data-action="preview" aria-label="Play preview">${ic('play', 19)}</button>`
@@ -201,7 +201,7 @@ function buildResultHtml(r) {
     <div class="card-head"><span class="eyebrow">Name creator</span><span class="eyebrow-sub">who made the video</span></div>
     <div class="creator-row">
       <div class="avatar-wrap">
-        ${r.avatar ? `<img class="avatar" src="${esc(r.avatar)}" alt="${esc(r.nickname)}" referrerpolicy="no-referrer">` : `<span class="avatar"></span>`}
+        ${r.avatar ? `<img class="avatar" src="${esc(r.avatar)}" alt="${esc(r.nickname)}" referrerpolicy="no-referrer" decoding="async">` : `<span class="avatar"></span>`}
       </div>
       <div class="creator-info">
         <div class="creator-name">${esc(r.nickname)}</div>
@@ -301,7 +301,7 @@ function buildResultHtml(r) {
   if (r.isPhoto && r.images.length) {
     photoGrid = `<div class="photo-grid">${r.images.slice(0, 9).map((u, i) => `
       <div class="photo-tile">
-        <img src="${esc(u)}" alt="Photo ${i + 1}" referrerpolicy="no-referrer" loading="lazy">
+        <img src="${esc(u)}" alt="Photo ${i + 1}" referrerpolicy="no-referrer" loading="lazy" decoding="async">
         <button class="photo-dl" type="button" data-action="dl" data-kind="image" data-index="${i}" aria-label="Download photo ${i + 1}">${ic('download', 14)}</button>
       </div>`).join('')}</div>`;
   }

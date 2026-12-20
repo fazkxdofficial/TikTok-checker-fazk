@@ -477,7 +477,7 @@ a.mini-chip:active{ transform:scale(.96); background:rgba(255,255,255,.8); }
 .pip{
   width:22px; height:22px; border-radius:50%; flex:none; display:grid; place-items:center;
   border:1.6px solid rgba(105,92,140,.32); background:rgba(255,255,255,.45);
-  color:transparent; transition:all .25s cubic-bezier(.22,.9,.24,1);
+  color:transparent; transition:background .25s, border-color .25s, color .25s, transform .25s cubic-bezier(.22,.9,.24,1);
 }
 .pip svg{ width:12px; height:12px; stroke-width:3.2; }
 .pip.ok{
@@ -620,3 +620,117 @@ html:not(.fx-full) .bubble,
 html:not(.fx-full) .progress-fill,
 html:not(.fx-full) .progress-fill::after{ animation:none !important; }
 html:not(.fx-full) .progress-fill::after{ opacity:.35; }
+
+
+/* ============================================================
+   Anti-lag pass
+   - blobs: the huge filter:blur() layers are gone; the radial
+     gradients already fade to transparent, so no blur is needed
+   - lighter card shadows (60px blurred shadows repaint on scroll)
+   - no smooth-scroll on the root (JS scrolls to results itself)
+   ============================================================ */
+html:not(.fx-full){
+  --shadow: 0 10px 22px -14px rgba(74,38,122,.38);
+  scroll-behavior:auto;
+}
+html:not(.fx-full) .blob{ filter:none !important; opacity:.5; will-change:auto; }
+html:not(.fx-full) .b4{ display:none; }
+html:not(.fx-full) .liquid-bg{ inset:0; contain:strict; }
+html:not(.fx-full) .icon-frame{ box-shadow:0 8px 16px -10px rgba(60,30,90,.4); }
+.results > .card{ content-visibility:auto; contain-intrinsic-size:auto 280px; }
+img{ content-visibility:auto; }
+
+/* ============================================================
+   Startup: loading + layers page
+   ============================================================ */
+body.booting{ overflow:hidden; }
+body.booting .app,
+body.booting .liquid-bg,
+body.booting .grain{ visibility:hidden; }
+
+.boot{
+  position:fixed; inset:0; z-index:1000;
+  display:grid; place-items:center;
+  background:
+    radial-gradient(120% 90% at 15% 8%, #fdf2ff 0%, transparent 55%),
+    radial-gradient(120% 90% at 88% 18%, #e7fbff 0%, transparent 55%),
+    linear-gradient(165deg, #fdeef5 0%, #eff0ff 48%, #e4f9fc 100%);
+  transition:opacity .5s ease, visibility .5s ease;
+}
+.boot.out{ opacity:0; visibility:hidden; pointer-events:none; }
+
+.boot-video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0; transition:opacity .3s ease;
+}
+.boot-video.show{ opacity:1; }
+
+.boot-center{
+  position:relative; z-index:1;
+  width:min(76vw, 300px); text-align:center;
+  transition:opacity .3s ease;
+}
+.boot-center.dim{ opacity:0; pointer-events:none; }
+.boot-logo{
+  width:76px; height:76px; margin:0 auto 16px; display:block;
+  border-radius:24px; object-fit:cover;
+  box-shadow:0 10px 20px -10px rgba(60,30,90,.45);
+}
+.boot-pct{
+  font-size:clamp(54px, 18vw, 80px); font-weight:820; line-height:1;
+  letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+  background:linear-gradient(120deg, var(--pink), var(--violet) 55%, var(--cyan));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.boot-pct small{ font-size:.38em; margin-left:2px; letter-spacing:0; }
+.boot-bar{
+  height:7px; margin:16px 0 12px; border-radius:99px; overflow:hidden;
+  background:rgba(105,92,140,.18);
+}
+.boot-bar span{
+  display:block; width:100%; height:100%; border-radius:inherit;
+  background:linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+  transform:scaleX(.01); transform-origin:left center;
+}
+.boot-text{ margin:0; font-size:13px; font-weight:600; color:var(--ink-3); }
+
+.layers{
+  position:absolute; inset:0; z-index:2;
+  display:grid; place-items:center;
+  padding:max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background:rgba(244,238,252,.8);
+  animation:layersIn .4s cubic-bezier(.22,.9,.24,1) both;
+}
+@keyframes layersIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+.layers-card{
+  position:relative; width:min(100%, 420px);
+  padding:34px 20px 20px; text-align:center;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow);
+}
+.layers-card h2{ margin:4px 38px 6px; font-size:22px; line-height:1.2; letter-spacing:-.025em; font-weight:820; }
+.layers-sub{ margin:0 0 18px; font-size:14px; font-weight:700; color:var(--violet); }
+.layers-link{
+  display:flex; flex-direction:column; gap:2px; margin-top:10px;
+  padding:12px 16px; text-align:left; text-decoration:none;
+  border-radius:18px; background:#f4effc; border:1px solid rgba(123,97,255,.14);
+  transition:transform .15s ease, background .15s ease;
+}
+.layers-link:active{ transform:scale(.98); background:#ebe3ff; }
+.ll-k{ font-size:11.5px; font-weight:780; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+.ll-v{ font-size:15px; font-weight:700; color:var(--ink); word-break:break-all; }
+.layers-hint{ margin:14px 0 0; font-size:12px; color:var(--ink-3); }
+
+.layers-x{
+  position:absolute; top:12px; right:12px; width:40px; height:40px;
+  display:grid; place-items:center; padding:0; border-radius:50%;
+  border:1px solid rgba(105,92,140,.22); background:#f1ecfa; color:var(--ink-2);
+}
+.layers-x .x-icon{ width:18px; height:18px; display:none; }
+.layers-x .x-count{ font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
+.layers-x:disabled{ cursor:not-allowed; }
+.layers-x.ready{ background:linear-gradient(135deg, var(--pink), var(--violet)); border-color:transparent; color:#fff; }
+.layers-x.ready .x-count{ display:none; }
+.layers-x.ready .x-icon{ display:block; }
