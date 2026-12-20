@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TikTok checker fazk</title>
+<meta name="description" content="Paste a TikTok link to check the creator, stats, details, categories and download the video or music.">
+<meta name="theme-color" content="#f4eefc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TikTok checker">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>if (window.AndroidApp) document.documentElement.classList.add('native-app');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- liquid background -->
+<div class="liquid-bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="app">
+
+  <header class="hero reveal">
+    <div class="icon-frame">
+      <img class="hero-icon" src="icon.png" alt="TikTok checker fazk">
+    </div>
+    <div class="hero-text">
+      <div class="hero-top">
+        <h1>TikTok checker</h1>
+        <span class="brand-pill">fazk</span>
+        <button type="button" class="hero-folder" id="openFolderTop" hidden aria-label="Open download folder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span>Open folder</span>
+        </button>
+      </div>
+      <p class="hero-sub">Paste a link <i>·</i> stats, details &amp; downloads</p>
+    </div>
+  </header>
+
+  <!-- checker -->
+  <section class="glass card input-card reveal" style="--d:70ms">
+    <form id="checkForm" novalidate>
+      <div class="field" id="field">
+        <svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Paste the link here…" aria-label="TikTok link">
+        <button type="button" class="icon-btn" id="clearBtn" hidden aria-label="Clear link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+      </div>
+      <button type="submit" class="cta" id="checkBtn">
+        <span class="cta-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span id="checkBtnText">Check link</span>
+        </span>
+        <span class="spinner" id="ctaSpinner" hidden aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-head">
+        <span id="progressLabel">Reading link…</span>
+        <strong id="progressPct">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill">
+          <i class="bubble bub1"></i>
+          <i class="bubble bub2"></i>
+          <i class="bubble bub3"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="error" id="errorBox" role="alert" hidden></div>
+
+    <div class="hint-row">
+      <span>Works with video, photo &amp; short links</span>
+      <button type="button" class="demo-link" id="demoBtn">Try demo</button>
+    </div>
+  </section>
+
+  <!-- results injected here -->
+  <section id="results" class="results" aria-live="polite" hidden></section>
+
+  <footer class="foot">
+    <span>TikTok checker <b>fazk</b></span>
+    <span class="foot-dot">•</span>
+    <span>public data only</span>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

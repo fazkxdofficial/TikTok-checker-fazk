@@ -1,0 +1,15 @@
+{
+  "name": "TikTok checker fazk",
+  "short_name": "TikTok checker",
+  "description": "Paste a TikTok link to check the creator, stats, details, categories and download the video or music.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4eefc",
+  "theme_color": "#f4eefc",
+  "icons": [
+    { "src": "icon.png", "sizes": "720x720", "type": "image/jpeg", "purpose": "any" },
+    { "src": "icon.png", "sizes": "720x720", "type": "image/jpeg", "purpose": "maskable" }
+  ]
+}
