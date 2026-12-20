@@ -390,18 +390,25 @@ function buildInfo(d, originalUrl) {
 function renderResults(r) {
   resultsEl.innerHTML = buildResultHtml(r);
   resultsEl.hidden = false;
-  resultsEl.querySelectorAll('[data-count]').forEach(el => {
-    const target = Number(el.dataset.count) || 0;
-    if (REDUCED || !target) { el.textContent = fmtStat(target); return; }
+  /* One frame loop for all counters instead of one per stat */
+  const counters = Array.prototype.map.call(resultsEl.querySelectorAll('[data-count]'), el => ({
+    el: el, target: Number(el.dataset.count) || 0
+  }));
+  const animated = [];
+  for (const c of counters) {
+    if (REDUCED || !c.target) c.el.textContent = fmtStat(c.target);
+    else animated.push(c);
+  }
+  if (animated.length) {
     const t0 = performance.now(), dur = 950;
     const step = (now) => {
       const p = Math.min(1, (now - t0) / dur);
       const e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmtStat(Math.round(target * e));
+      for (const c of animated) c.el.textContent = fmtStat(Math.round(c.target * e));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  });
+  }
   requestAnimationFrame(() => {
     const rect = resultsEl.getBoundingClientRect();
     if (rect.top > window.innerHeight * 0.35) {

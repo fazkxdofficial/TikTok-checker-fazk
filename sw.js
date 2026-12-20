@@ -1,5 +1,5 @@
 /* TikTok checker fazk — offline app shell */
-const CACHE = 'tiktok-checker-fazk-v3';
+const CACHE = 'tiktok-checker-fazk-v4';
 const ASSETS = ['./', './index.html', './style.css', './ui.js', './app.js', './icon.png', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

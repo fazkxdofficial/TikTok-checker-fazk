@@ -13,7 +13,23 @@
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>if (window.AndroidApp) document.documentElement.classList.add('native-app');</script>
+<script>
+/* Performance: the animated blur/backdrop-filter effects are expensive on
+   phone GPUs, so the lightweight palette is the default everywhere. Full
+   effects are opt-in with ?fx=1 on capable devices. */
+(function(){
+  var root = document.documentElement;
+  if (window.AndroidApp) root.classList.add('native-app');
+  else {
+    try {
+      if (new URLSearchParams(location.search).get('fx') === '1' &&
+          !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        root.classList.add('fx-full');
+      }
+    } catch (e) {}
+  }
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>

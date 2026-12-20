@@ -588,31 +588,35 @@ a.mini-chip:active{ transform:scale(.96); background:rgba(255,255,255,.8); }
 }
 
 /* ============================================================
-   Native APK performance mode (html.native-app)
-   The WebView on a phone GPU chokes on live backdrop blur over
-   animated blurred blobs, so the APK turns those off and keeps
-   the same glass palette with opaque gradients instead.
+   Fast mode (default for every browser)
+   Live backdrop blur over animated blurred blobs, a full-screen
+   blend-mode grain layer and animated background-positions force
+   a full re-composite every frame and choke phone GPUs. Keep the
+   same glass palette with opaque gradients and static layers.
+   Full effects are opt-in: add ?fx=1 to the URL on a capable device.
    ============================================================ */
-html.native-app *{
+html:not(.fx-full) *{
   -webkit-backdrop-filter:none !important;
   backdrop-filter:none !important;
 }
-html.native-app .blob{
+html:not(.fx-full) .blob{
   animation:none !important;
   will-change:auto;
   filter:blur(34px);
   opacity:.55;
 }
-html.native-app .grain{ display:none !important; }
-html.native-app .glass{
+html:not(.fx-full) .grain{ display:none !important; }
+html:not(.fx-full) .glass{
   background:linear-gradient(140deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.86) 46%, rgba(255,255,255,.80) 100%);
 }
-html.native-app .glass::before{ animation:none !important; opacity:.55; }
-html.native-app .reveal{ animation:none !important; }
-html.native-app .cta::after{ animation:none !important; opacity:0; }
-html.native-app .toast{ background:rgba(18,14,28,.94); }
-html.native-app .play-btn{ background:rgba(255,255,255,.34); }
-html.native-app .close-preview{ background:rgba(15,12,24,.66); }
-html.native-app .dur-badge{ background:rgba(15,12,24,.72); }
-html.native-app .bubble,
-html.native-app .progress-fill{ animation:none !important; }
+html:not(.fx-full) .glass::before{ animation:none !important; opacity:.55; }
+html:not(.fx-full) .reveal{ animation:none !important; }
+html:not(.fx-full) .cta::after{ animation:none !important; opacity:0; }
+html:not(.fx-full) .toast{ background:rgba(18,14,28,.94); }
+html:not(.fx-full) .play-btn{ background:rgba(255,255,255,.34); }
+html:not(.fx-full) .close-preview{ background:rgba(15,12,24,.66); }
+html:not(.fx-full) .dur-badge{ background:rgba(15,12,24,.72); }
+html:not(.fx-full) .bubble,
+html:not(.fx-full) .progress-fill,
+html:not(.fx-full) .progress-fill::after{ animation:none !important; }
+html:not(.fx-full) .progress-fill::after{ opacity:.35; }
